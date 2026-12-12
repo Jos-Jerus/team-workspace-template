@@ -1,0 +1,7 @@
+.env
+work/
+release-work/
+.codegraph/
+.playwright-mcp/
+*.tar
+*.tar.gz

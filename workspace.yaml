@@ -1,0 +1,59 @@
+# Workspace Configuration
+# Single source of truth for team roster, repositories, and project settings.
+# Claude reads this file to understand the team structure.
+
+workspace:
+  name: "My Project"                           # Your project name
+  description: "Project workspace"             # Short description
+
+  # Jira configuration
+  jira_project: "PROJ"                         # Your Jira project key
+  jira_instance: "your-company.atlassian.net"  # Your Atlassian instance
+
+  # Team members (single source of truth for the roster)
+  # Roles: manager, backend, ui, qe, devops, etc.
+  team_members:
+    - name: "Jane Smith"
+      github: "janesmith"
+      # slack_id: "U0XXXXXXXXX"
+      email: "jsmith@example.com"
+      role: "manager"
+
+    - name: "John Doe"
+      github: "johndoe"
+      # slack_id: "U0XXXXXXXXX"
+      email: "jdoe@example.com"
+      role: "backend"
+
+    # Add your team members here
+
+  # Bot accounts (CI bots, sync bots)
+  bot_authors: []
+    # - username: "app/dependabot"
+    #   nickname: "dependabot"
+
+  # Repositories in this workspace
+  #
+  # Format:
+  #   - name: "org/repo"             # Repository path (required)
+  #     source: github               # github or gitlab (default: github)
+  #     description: "..."           # Description (optional)
+  #     tags: [default]              # Tags for filtering (optional)
+  #
+  # Default hosts:
+  #   - github: github.com
+  #   - gitlab: gitlab.example.com   # Set in .env or override per-repo
+  repositories:
+    - name: "your-org/your-service"
+      source: github
+      description: "Main backend service"
+      tags:
+        - default
+        - backend
+
+    # - name: "your-org/your-frontend"
+    #   source: github
+    #   description: "Web UI"
+    #   tags:
+    #     - default
+    #     - frontend
