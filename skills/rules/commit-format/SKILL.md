@@ -8,6 +8,11 @@ description: |
 
 # Commit Format
 
+> `/setup` records each repo's detected commit format here, learned from its
+> git history. A recorded repo format overrides the default below. When
+> nothing is recorded, `/implement-ticket` discovers the format per repo on
+> the fly; this default is only the last fallback.
+
 All commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
 ## Format

@@ -22,8 +22,9 @@ cp .env.example .env
 # 3. Clone your team's repos
 make clone-repos
 
-# 4. Connect integrations
-# Run /connect in Claude Code to set up Jira, Slack, GitHub, etc.
+# 4. Set up the workspace
+# Run /setup in Claude Code. It interviews the team, writes workspace.yaml,
+# .env, and CLAUDE.md, clones the repos, and verifies integrations.
 ```
 
 ## Reference files
@@ -49,9 +50,9 @@ Load the relevant file when working on a system-specific task.
 
 | Task type | Start with |
 |-----------|-----------|
+| First-time setup | `/setup` (interviews the team and writes the config; also fixes integrations) |
 | Ticket implementation | `/implement-ticket` (plugin or `skills/actions/implement-ticket/`) |
 | Commit formatting | See `skills/rules/commit-format/SKILL.md` |
-| Connect integrations | `/connect` (in `skills/tools/connect/`) |
 
 <!-- Add more skills as your team builds them:
 | Brainstorming | `/brainstorm` |

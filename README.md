@@ -7,44 +7,24 @@ A starter kit for teams using Claude Code as a development workflow tool. This t
 - **`CLAUDE.md`** — always-loaded team instructions that route Claude to the right system doc, skill, or convention for each task
 - **System docs** (`skills/knowledge/repo-intro/`) — one per owned service, with architecture, make targets, and contributing guidelines
 - **Skills** (`skills/actions/`) — automated workflows like `/implement-ticket` (Jira ticket to draft PR in one command)
-- **Commit rules** (`skills/rules/commit-format/`) — enforced Conventional Commits + DCO sign-off
-- **Integration setup** (`skills/tools/connect/`) — guided setup for Jira, GitHub, GitLab
+- **Commit rules** (`skills/rules/commit-format/`) — filled in by `/setup` from each repo's actual git history
+- **`/setup`** (`skills/actions/setup/`) — interviews the team, writes `workspace.yaml`/`.env`/`CLAUDE.md`, clones repos, verifies integrations
 - **Team roster** (`workspace.yaml`) — single source of truth for members, repos, Jira config
 
 ## Quick start
 
 1. **Fork or copy this template** to your GitHub/GitLab org.
 
-2. **Customize `workspace.yaml`:**
-   - Set your team name, Jira project key, and Atlassian instance
-   - Add your team members
-   - List your repositories
+2. **Run setup — everything else follows from it:**
+   ```bash
+   # In Claude Code, from the repo root:
+   /setup
+   ```
+   It interviews you for what's missing (team identity, Jira project, repos, roster), writes `workspace.yaml`, `.env`, and `CLAUDE.md`, runs `make clone-repos`, detects each repo's commit format from its git history, and verifies integrations. Re-run `/setup` any time to fill gaps; it never re-asks what's already configured.
 
-3. **Customize `CLAUDE.md`:**
-   - Update the team section (name, Slack channel, tech stack)
-   - Fill in the systems table (one row per owned service)
-   - Add task routing for your skills
-
-4. **Add system docs:**
+3. **Add system docs** (at your own pace):
    - Copy `skills/knowledge/repo-intro/TEMPLATE.md` to `skills/knowledge/repo-intro/{repo}/SKILL.md`
    - Fill in architecture, key files, make targets, validation steps
-
-5. **Configure `.env`:**
-   ```bash
-   cp .env.example .env
-   # Set GITHUB_USERNAME, ATLASSIAN_SITE, etc.
-   ```
-
-6. **Clone repos:**
-   ```bash
-   make clone-repos
-   ```
-
-7. **Connect integrations:**
-   ```bash
-   # In Claude Code:
-   /connect
-   ```
 
 ## The implement-ticket workflow
 
@@ -54,15 +34,17 @@ The included `/implement-ticket` skill automates the full flow:
 /implement-ticket PROJ-1234
 ```
 
-1. Reads the Jira ticket (via `acli`, MCP, or REST)
+1. Reads the Jira ticket (via `acli`, MCP, or you paste it)
 2. Transitions to "In Progress"
-3. Locates repo, loads system doc
-4. Plans implementation (with your approval)
-5. Writes code and tests
-6. Runs `make validate-all`
-7. Commits with DCO sign-off
-8. Pushes to fork, opens draft PR
-9. Monitors CI
+3. Finds the target repo (from the ticket, cwd, or by asking)
+4. Learns the repo's conventions from the repo itself: validation command (Makefile/CI), commit format (git history), branch naming, push target
+5. Plans implementation (with your approval)
+6. Writes code and tests
+7. Runs the discovered validation command
+8. Commits in the repo's own format (DCO sign-off if the history shows it)
+9. Pushes and opens a draft PR, monitors CI until green
+
+It requires no config file and interviews you only when the repo can't answer.
 
 Also available as a standalone plugin: `claude plugin install github:kubev2v/implement-ticket-plugin`
 

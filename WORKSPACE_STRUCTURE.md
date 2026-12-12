@@ -14,6 +14,7 @@ team-workspace/
 ├── skills/
 │   ├── actions/                        # Automated workflows (skills)
 │   │   ├── implement-ticket/SKILL.md   # Jira ticket to PR
+│   │   ├── setup/SKILL.md              # Interviews team, writes config, verifies integrations
 │   │   └── .../SKILL.md               # Add more skills here
 │   ├── knowledge/                      # Reference data
 │   │   ├── repo-intro/                 # System docs (one per service)
@@ -21,11 +22,8 @@ team-workspace/
 │   │   │   └── my-service/SKILL.md     # Example system doc
 │   │   ├── team.md                     # Team contacts
 │   │   └── git.md                      # Git platforms, conventions
-│   ├── rules/                          # Enforced conventions
-│   │   └── commit-format/SKILL.md      # Commit message format
-│   ├── config/                         # Skill configuration
-│   └── tools/                          # Setup and integration skills
-│       └── connect/SKILL.md            # Connect external services
+│   └── rules/                          # Enforced conventions
+│       └── commit-format/SKILL.md      # Commit message format (filled by /setup)
 └── work/                               # Cloned repos (gitignored)
     ├── my-service/
     └── my-frontend/
@@ -35,19 +33,11 @@ team-workspace/
 
 1. **Clone this repo.**
 
-2. **Configure `.env`:**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your GitHub username, Jira credentials, etc.
-   ```
-
-3. **Clone your team's repos:**
-   ```bash
-   make clone-repos
-   ```
-
-4. **Connect integrations:**
-   Run `/connect` in Claude Code to check and set up Jira, GitHub, GitLab, Slack, etc.
+2. **Run `/setup` in Claude Code.** It interviews you for whatever is missing
+   (team identity, Jira project, repos, roster), writes `workspace.yaml`,
+   `.env`, and `CLAUDE.md`, runs `make clone-repos`, detects each repo's
+   commit format from git history, and verifies integrations. It's
+   idempotent — re-run it any time to fill gaps.
 
 ## Adding a system doc
 
