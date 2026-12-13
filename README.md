@@ -34,7 +34,7 @@ The included `/implement-ticket` skill automates the full flow:
 /implement-ticket PROJ-1234
 ```
 
-1. Reads the Jira ticket (via `acli`, MCP, or you paste it)
+1. Reads the Jira ticket (via jira-cli, `acli`, or you paste it)
 2. Transitions to "In Progress"
 3. Finds the target repo (from the ticket, cwd, or by asking)
 4. Learns the repo's conventions from the repo itself: validation command (Makefile/CI), commit format (git history), branch naming, push target
@@ -46,7 +46,13 @@ The included `/implement-ticket` skill automates the full flow:
 
 It requires no config file and interviews you only when the repo can't answer.
 
-Also available as a standalone plugin: `claude plugin install github:kubev2v/implement-ticket-plugin`
+Also available as a standalone, zero-config skill — one command installs it for Claude Code, Codex, OpenCode, and Cursor:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Jos-Jerus/implement-ticket/main/install.sh | bash
+```
+
+Source: https://github.com/Jos-Jerus/implement-ticket
 
 ## Philosophy
 

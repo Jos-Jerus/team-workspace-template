@@ -45,7 +45,7 @@ Ask in this order, batching at most 2-3 short questions at a time. Offer the det
 1. What's the Jira project key? (e.g., PROJ)
 2. Which Atlassian instance? (default: redhat.atlassian.net)
 ```
-Verify before accepting: `acli jira workitem view {KEY}-1` (or any known ticket). If that fails, ask the user to paste a real ticket key and try that. A project key you could not verify against Jira is recorded but flagged in the final report.
+Verify before accepting: `jira issue view {KEY}-1` with jira-cli (fallback `acli jira workitem view {KEY}-1`), or any known ticket. If that fails, ask the user to paste a real ticket key and try that. A project key you could not verify against Jira is recorded but flagged in the final report.
 
 **Repositories** (if the repositories list is empty or placeholder):
 ```
@@ -112,7 +112,7 @@ Run all checks in parallel:
 ```bash
 gh auth status 2>&1                    # GitHub
 glab auth status 2>&1; true            # GitLab (if any gitlab repos)
-acli jira workitem view {KEY}-1 2>&1 | head -3   # Jira
+jira issue view {KEY}-1 2>&1 | head -3           # Jira (jira-cli; falls back to acli)
 git -C {work-dir}/{first-repo} remote -v         # clones + fork remotes
 ```
 
@@ -122,7 +122,7 @@ For each failure, offer the fix:
 |---|---|
 | `gh` not authenticated | `gh auth login` (GitHub.com, HTTPS, browser) |
 | `glab` not authenticated | `glab auth login --hostname {host}` |
-| `acli` missing | brew install, or https://developer.atlassian.com/cloud/acli/guides/install-acli/, then `acli jira auth login` |
+| Jira CLIs missing | install jira-cli: https://github.com/ankitpokhrel/jira-cli (or acli: https://developer.atlassian.com/cloud/acli/guides/install-acli/), then log in |
 | Clone missing | `make clone-repos` |
 | No fork remote added | re-run clone or `git remote add` per user's choice |
 
