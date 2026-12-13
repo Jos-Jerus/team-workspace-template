@@ -63,6 +63,8 @@ Or press Enter to skip — the roster can be filled in later.
 **Clone configuration:**
 ```
 1. Your GitHub username (for fork remotes)?
+   Detect it first with `gh api user --jq .login` when gh is authenticated,
+   and offer the detected login as the default.
 2. Remote naming: upstream+fork, or origin only (no forks)?
 3. Clone over SSH or HTTPS?
 ```
