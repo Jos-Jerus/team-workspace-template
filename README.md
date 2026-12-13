@@ -13,7 +13,12 @@ A starter kit for teams using Claude Code as a development workflow tool. This t
 
 ## Quick start
 
-1. **Fork or copy this template** to your GitHub/GitLab org.
+1. **Create your workspace repo from this template:**
+   ```bash
+   gh repo create my-team-workspace --template Jos-Jerus/team-workspace-template --public --clone
+   cd my-team-workspace
+   ```
+   (Or fork/copy the template — the repository contents are the same.)
 
 2. **Run setup — everything else follows from it:**
    ```bash
@@ -21,6 +26,8 @@ A starter kit for teams using Claude Code as a development workflow tool. This t
    /setup
    ```
    It interviews you for what's missing (team identity, Jira project, repos, roster), writes `workspace.yaml`, `.env`, and `CLAUDE.md`, runs `make clone-repos`, detects each repo's commit format from its git history, and verifies integrations. Re-run `/setup` any time to fill gaps; it never re-asks what's already configured.
+
+Skills are visible to Claude Code through `.claude/skills/` symlinks, which are committed in the template — `/setup` and `/implement-ticket` work right after cloning, no local setup.
 
 3. **Add system docs** (at your own pace):
    - Copy `skills/knowledge/repo-intro/TEMPLATE.md` to `skills/knowledge/repo-intro/{repo}/SKILL.md`
@@ -79,7 +86,13 @@ user_invocable: true
 Steps...
 ```
 
-Then add a row to the task routing table in `CLAUDE.md`.
+Then expose it to Claude Code and add it to routing:
+
+```bash
+ln -s ../../skills/actions/my-skill .claude/skills/my-skill
+```
+
+Finally, add a row to the task routing table in `CLAUDE.md`.
 
 ## Credits
 

@@ -11,21 +11,16 @@ For the philosophy behind this approach, see `PHILOSOPHY.md`. For the full direc
 ## Quick start
 
 ```bash
-# 1. Clone this repo
-git clone git@github.com:YOUR_ORG/YOUR_TEAM-workspace.git
-cd YOUR_TEAM-workspace
-
-# 2. Configure your environment
-cp .env.example .env
-# Edit .env: set your GitHub username, fork remote names, Jira credentials
-
-# 3. Clone your team's repos
-make clone-repos
-
-# 4. Set up the workspace
-# Run /setup in Claude Code. It interviews the team, writes workspace.yaml,
-# .env, and CLAUDE.md, clones the repos, and verifies integrations.
+# 1. Create your workspace repo from this template and clone it
+gh repo create my-team-workspace --template Jos-Jerus/team-workspace-template --public --clone
+cd my-team-workspace
 ```
+
+2. **Run `/setup` in Claude Code — from the repo root.** It interviews the team for
+what's missing (team identity, Jira project, repos, GitHub username), writes
+`workspace.yaml`, `.env`, and `CLAUDE.md`, clones the repos, detects each repo's
+commit format from its git history, and verifies integrations. No manual editing
+needed; re-run any time to fill gaps.
 
 ## Reference files
 

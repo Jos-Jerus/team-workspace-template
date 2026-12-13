@@ -80,10 +80,10 @@ Show the user a diff summary of what you wrote. Do not commit — let the user r
 ## Step 4: Clone the repos
 
 ```bash
-source .env 2>/dev/null; make clone-repos
+make clone-repos
 ```
 
-If `make clone-repos` fails (no PyYAML, private repo, bad remote), fall back to cloning manually with the settings from `.env` and note the failure in the Makefile report.
+The script reads `.env` and `workspace.yaml` itself and needs no extra packages. If it still fails (private repo, bad remote), fall back to cloning manually with the settings from `.env` and note the failure in the final report.
 
 ## Step 5: Detect commit format per repo
 
