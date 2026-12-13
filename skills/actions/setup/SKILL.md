@@ -36,7 +36,7 @@ Ask in this order, batching at most 2-3 short questions at a time. Offer the det
 **Team identity** (if CLAUDE.md still has placeholders):
 ```
 1. What's the team's name?
-2. What's the team's Slack channel (name and ID)? Or skip.
+2. What's the team's Slack channel name? The channel ID is optional — skip it now and fill it in later. Or skip the question entirely.
 3. What's the tech stack in one line? (e.g., Golang services, React UI)
 ```
 
